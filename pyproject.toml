@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling>=1.24.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "grandstream-gwn-mcp"
+version = "0.1.0"
+description = "Comprehensive Model Context Protocol (MCP) server covering 100% of the Grandstream GWN Manager / GWN.Cloud OpenAPI (122 endpoints, 117 tools)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "R-j-walker" },
+]
+keywords = [
+    "mcp",
+    "model-context-protocol",
+    "grandstream",
+    "gwn",
+    "gwn-manager",
+    "gwn-cloud",
+    "networking",
+    "wifi",
+    "switch",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: System :: Networking",
+]
+dependencies = [
+    "mcp>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+grandstream-gwn-mcp = "grandstream_gwn_mcp.server:main"
+
+[project.urls]
+Homepage = "https://github.com/R-j-walker/grandstream-gwn-mcp"
+Repository = "https://github.com/R-j-walker/grandstream-gwn-mcp"
+Issues = "https://github.com/R-j-walker/grandstream-gwn-mcp/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/grandstream_gwn_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
